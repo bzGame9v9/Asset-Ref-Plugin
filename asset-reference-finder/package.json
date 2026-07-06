@@ -1,0 +1,61 @@
+{
+  "package_version": 2,
+  "name": "asset-reference-finder",
+  "version": "0.1.0",
+  "title": "Asset Reference Finder",
+  "description": "Find files that reference the selected asset and show them as a clean tree.",
+  "author": "Codex",
+  "editor": ">=3.8.0",
+  "main": "./main.js",
+  "panels": {
+    "default": {
+      "title": "Asset References",
+      "main": "./panel/index.js",
+      "type": "simple",
+      "size": {
+        "width": 520,
+        "height": 520,
+        "min-width": 360,
+        "min-height": 260
+      }
+    }
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.extension/Asset Reference Finder",
+        "label": "Find References",
+        "message": "find-selected-references"
+      }
+    ],
+    "shortcuts": [
+      {
+        "message": "find-selected-references",
+        "win": "F6",
+        "mac": "F6"
+      }
+    ],
+    "messages": {
+      "find-selected-references": {
+        "methods": [
+          "findSelectedReferences"
+        ]
+      },
+      "get-last-result": {
+        "methods": [
+          "getLastResult"
+        ]
+      },
+      "clean-selected-prefab-redundancy": {
+        "methods": [
+          "cleanSelectedPrefabRedundancy"
+        ]
+      },
+      "result-updated": {
+        "methods": [
+          "default.updateResult"
+        ]
+      }
+    }
+  }
+}
